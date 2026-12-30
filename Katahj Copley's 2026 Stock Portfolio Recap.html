@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Katahj Copley's 2026 Stock Portfolio Recap</title>
+<meta name="claude:search" content="A stock portfolio page where each of five stocks is a real song by Katahj Copley. Prices rise and fall with the loudness and pitch of the recording. The home page shows total portfolio value, holdings and allocation; clicking a song opens its price chart and plays the actual audio while the price moves. Looks like a brokerage dashboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#14181f;--mut:#6b7280;--line:#e3e6eb;--up:#0a8f4e;--dn:#d6334a;--acc:#3b5bdb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1218;--card:#181c25;--text:#eef0f4;--mut:#98a1b0;--line:#2a303c;--up:#3ddc84;--dn:#ff6b81;--acc:#8ea2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1218;--card:#181c25;--text:#eef0f4;--mut:#98a1b0;--line:#2a303c;--up:#3ddc84;--dn:#ff6b81;--acc:#8ea2ff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:0}.sub{color:var(--mut);font-size:14px;margin:4px 0 16px}
+.bar{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:16px}
+button{font:inherit;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}
+input[type=range]{flex:1;min-width:110px;accent-color:var(--acc)}.bar{flex-wrap:wrap}
+.m{font-variant-numeric:tabular-nums;min-width:130px;text-align:right;font-size:14px;color:var(--mut)}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:12px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase}
+th:first-child,td:first-child{text-align:left}
+tr.row{cursor:pointer}tr.row:hover{background:var(--bg)}
+tr:last-child td{border-bottom:0}
+.tk{font-weight:700}.nm{display:block;font-size:12px;color:var(--mut);font-weight:400}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.lbl{font-size:13px;color:var(--mut)}
+.big{font-size:36px;font-weight:700;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:12px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:10px}.stat span{display:block;font-size:12px;color:var(--mut)}
+.note{font-size:14px;color:var(--mut);margin:8px 0 0}
+.alloc{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:10px 0 6px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut)}
+.leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+svg{width:100%;height:auto;display:block}
+#chart{touch-action:none}textarea{width:100%;height:150px;font:12px/1.4 ui-monospace,monospace;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:8px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+  <h1 id="h1">Katahj Copley's 2026 Stock Portfolio Recap</h1>
+  <span class="lbl" style="text-align:right;font-weight:625;color:var(--text)">Alfred He · AMI3M1 Underrepresented Composers ISP</span>
+</div>
+<p class="sub" id="sub">Welcome to Katahj Copley's 2026 stock portfolio recap!</p>
+<div class="card" id="how"><b>How to read this?</b><p class="note" style="margin:6px 0 14px;color:var(--text)">Each stock is a song that I chose by Katahj Copley, and its price rises and falls with how intense the music gets (e.g. dynamics, articulations, tempo, etc..) Each song is stretched across the year from January to December, so you can hover your mouse along the graph, representing the movement of the pieces. In total, the portfolio is all five songs added together, with ten shares of each.</p> <b>How are prices determined?</b><p class="note" style="margin:6px 0 0;color:var(--text)"> Prices were based on the movement and shape of each song, especially focusing on the dynamics and rhythms when leading to high and low points.</p></div>
+<div class="bar hide" id="bar">
+<button id="play">▶ Play</button>
+<input id="sl" type="range" min="0" max="1000" value="0" aria-label="Position in the song">
+<span class="m" id="ml"></span><span title="Volume">🔊</span><input id="vol" type="range" min="0" max="100" value="80" style="flex:0 0 90px;min-width:70px" aria-label="Volume">
+</div>
+<section id="home">
+<div class="card">
+<div class="lbl">Total portfolio value</div>
+<div class="big" id="tv"></div><div id="tc"></div>
+<div id="pchart"></div>
+
+</div>
+<p class="note" style="margin:0 0 8px">Click a song to open its stock page. You can listen to the songs and see the change in price based on the movement of the piece</p>
+<div class="wrap"><table>
+<thead><tr><th>Song</th><th>Shares</th><th>Price</th><th>% Chg</th><th>Value</th><th>Trend</th></tr></thead>
+<tbody id="tb"></tbody></table></div>
+
+</section>
+<section id="detail" class="hide">
+<button class="ghost" id="back" style="margin-bottom:12px">← Portfolio</button>
+<div class="card">
+<div><b id="dt"></b> <span id="dn" class="lbl"></span></div>
+<div class="big" id="dp"></div><div id="dc"></div>
+<div id="chart"></div>
+<div class="stats" id="st"></div><div class="lbl" style="margin-top:14px">Dynamic level: <b id="dyl"></b></div><div style="height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:6px"><div id="dyb" style="height:100%;width:0;background:var(--acc)"></div></div><div class="leg" style="justify-content:space-between;margin-top:4px"><span>pp</span><span>p</span><span>mp</span><span>mf</span><span>f</span><span>ff</span></div><p class="note" id="cresc" style="color:var(--text)"></p>
+<p class="note hide" id="why"></p>
+
+</div>
+</section>
+</main>
+<script>
+var S=[{"t":"HH","n":"Halcyon Hearts","by":"Katahj Copley","sh":10,"d":253,"c":[2.98,4.3,4.37,5,5.38,5.34,6.19,6.45,6.51,7.02,7.13,7.36,7.36,1.15,1.72,1.97,2.26,5.81,7.5,7.79,8.32,8.41,8.37,1.91,1.5,1.44,2.04,2.44,3.18,3.39,4.04,4.18,5.08,9.26,9.84,9.77,9.68,9.87,9.96,1.5,1.46,1.85,3.37,4.76,5.89,7.38,8.45,9.55,9.61,9.92,9.96,9.5,9.61,9.75,9.67,9.61,9.01,8.8,9.23,9.57,10,9.96,10],"hi":[11,21,38,50],"lo":[13,25,40,57],"a":"Halcyon Hearts.mp3","dy":[3,3,3,3,3,4,4,4,4,4,4,4,3,2,2,3,3,4,4,5,4,4,3,2,2,2,2,2,2,2,2,2,3,4,5,5,5,5,4,3,1,1,2,2,3,3,4,4,5,5,5,5,5,5,5,5,5,5,5,5,2,0,0]},{"t":"HWR","n":"Haywire","by":"Katahj Copley","sh":10,"d":398,"c":[1.48,1.38,1.5,1.7,1.93,2.47,2.78,2.78,3.29,4.38,4.44,3.91,4.12,4.62,4.72,7.61,8,8.02,5.81,7.13,7.17,8.14,8.41,7.94,7.96,8.29,8.33,8.41,8.25,8.45,9.96,10,10,5.99,2.21,3.23,4.1,4.18,5.74,6.23,4.53,5.26,6.86,6.01,4.3,5.8,6,6.5,7.2,7.93,9.07,9.38,8.39,6.47,6.51,5.66,4.31,4.29,4.41,3.88,3.64,3.52,3.99,4.45,4.76,5.21,5.67,6.43,6.86,7.22,7.65,6.68,6.35,6.2,6.12,6.17,6.84,8.08,8.41,8.49,9.8,10,10,9.1,8.53,2.15,1.55,1.58,6.57,8.16,7.36,4.61,5.96,6.88,9.47,9.36,8.56,9.3,10],"hi":[17,31,39,42,51,70,81,89],"lo":[18,34,40,44,61,74,86,91],"a":"Haywire.mp3","dy":[1,1,1,1,2,2,2,2,2,3,3,2,2,2,3,3,4,4,4,4,4,4,5,4,4,5,4,5,4,5,4,5,4,3,2,2,2,3,3,3,3,3,4,4,3,3,4,4,4,4,5,5,5,4,3,3,2,2,2,1,1,1,1,2,2,3,3,4,4,4,4,4,3,3,3,3,3,3,4,3,4,5,4,3,2,1,1,1,2,3,3,2,2,3,5,5,5,2,0]},{"t":"TAS","n":"There are stars...","by":"Katahj Copley","sh":10,"d":484,"c":[1.5,1.9,2.3,2.6,2.2,2.9,2.7,3.2,2.3,3.5,6.6,6.8,7,6.9,7,7.7,7.1,4.8,4.9,4.4,4.4,4.5,3.4,4.6,7.4,6.9,6.2,6.3,6.1,5.6,5,3.9,3.9,5.8,4.8,4.9,5.3,5.1,7,7.7,8,7.8,7.7,5.5,5.6,7.4,8.1,9.5,8.7,9.1,8.8,8.1,8.9,8.3,5.3,4.9,2.8,3.5,6.1,6.5,7.8,6.8,7.1,7,8.6,8.4,7.9,7.5,7.1,7.2,7.4,9.1,8,7.7,9.5,7.4,4,6.8,7.8,8.4,9.4,7.9,9.8,9.88,9.65,9.89,9.88,10,10,8.7,8.2,4.8,5,2.2,2.5,2.7,3.2,2.3,4.6,4.2,4.2,5,2.9,3.9,3.3,2.7,2.7,2.8,3.4,3.5,3.3,3.4,3,2.6,1.49,1.39,1,1,3.21,3.16,2.86],"hi":[15,24,33,40,47,60,64,71,74,80,87,101,103],"lo":[22,31,34,43,56,61,68,73,76,81,93,102,116],"a":"there are stars....mp3","dy":[1,2,2,2,2,2,2,2,2,2,3,4,4,4,4,4,4,4,3,3,2,2,2,2,3,4,3,3,3,3,3,3,2,3,3,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,4,3,2,2,2,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,4,4,3,3,3,2,2,2,2,2,2,2,2,2,2,1,1,1,2,2,2,2,2,2,2,1,1,1,2,0,0]},{"t":"SNSH","n":"Sunshine","by":"Katahj Copley","sh":10,"d":384,"c":[1.43,1.27,1.99,2.54,5,5.4,6.5,8.2,7.3,7.4,6.1,6.3,6.5,6.2,6.8,6.9,7.1,6.8,7.4,7.6,7.1,5.7,6,7.9,6.9,7,5.1,3,3.2,2,3.4,4.9,7,8,7.7,7.6,8,6,5,4.1,4,8.1,6.3,5.2,6,8.4,8.7,6.3,6.2,8.1,7.9,5.8,9.3,9,4.4,4.8,4.8,5.5,5,5.8,5.7,4.5,5.7,5.4,6.3,5.1,4.7,4,4.4,5.5,7.3,4.8,4.4,4.3,4,4.7,4.9,6.3,7.4,7.7,7.4,7.1,8,9.8,9.5,9.4,9.8,8.7,7.7,8.3,8.8,8.9,10,5.2,3.5,2.4],"hi":[7,19,23,33,36,41,46,49,52,59,64,70,83,86,92],"lo":[10,21,29,40,43,48,51,54,61,67,74,88],"a":"Sunshine.mp3","dy":[0,0,1,1,2,2,3,4,4,4,3,3,3,3,3,4,4,4,4,4,4,3,3,4,4,4,4,3,3,3,3,4,4,4,4,4,4,3,2,2,3,4,5,4,4,4,5,4,4,4,4,5,5,4,3,2,2,2,2,3,2,3,2,3,3,4,3,3,3,4,4,3,2,2,2,3,3,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,4,1,0,0]},{"t":"NN","n":"Neon Nights","by":"Katahj Copley","sh":10,"d":282,"c":[1,2.62,4.52,4.78,4.76,4.8,4.1,7.14,8.43,8.49,7.17,7.13,7.37,7.17,7.14,8.8,8,6.2,3.8,3.8,4.2,4.2,3.5,4,7.9,9.2,9.11,9.11,9.11,5.23,5.27,5.9,6.2,6,6.2,6.4,6.5,6,5.8,5.1,5.1,5.3,5.4,5.37,5.34,5.19,5.33,5.61,5.91,6.04,6.17,7.44,9.43,9.69,9.4,9.09,8.95,9.86,10,10,9.84,7.5,7.4,9.4,9.5,8.53,8.76,9.37,10,9.64],"hi":[9,15,25,36,58],"lo":[11,22,29,39,62],"a":"Neon Nights.mp3","dy":[1,1,1,2,2,2,2,3,4,5,4,3,2,3,3,4,4,3,2,2,2,2,2,3,4,5,5,5,4,3,2,2,3,3,3,3,3,2,2,1,1,1,2,2,2,2,2,2,3,3,3,3,4,5,5,5,5,5,5,5,4,4,5,5,4,4,5,5,1,0]}];
+var COL=["#3b5bdb","#0a8f4e","#e8590c","#ae3ec9","#1098ad"];
+var DY=["pp","p","mp","mf","f","ff"],MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var vol=0.8,G=240,sel=null,u=0,raf=null,au=null,last=0,drawOn=false,pdown=false,lastI=null;
+S.forEach(function(s){s.p=s.c.map(function(v){return 50+10*v});s.top=s.c.indexOf(Math.max.apply(0,s.c));s.bot=s.c.indexOf(Math.min.apply(0,s.c))});
+function pa(s,v){var n=s.p.length,x=Math.max(0,Math.min(1,v))*(n-1),i=Math.min(n-2,Math.floor(x)),t=x-i,p=s.p,
+a=p[Math.max(0,i-1)],b=p[i],c=p[i+1],d=p[Math.min(n-1,i+2)];
+return .5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t)}
+var tot;function rtot(){tot=[];for(var g=0;g<G;g++)tot.push(S.reduce(function(a,s){return a+s.sh*pa(s,g/(G-1))},0))}rtot();
+function f(x){return x.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function cls(x){return x>=0?"up":"dn"}
+function sg(x){return (x>=0?"+":"")+f(x)}
+function fm(x){x=Math.round(x);return Math.floor(x/60)+":"+("0"+x%60).slice(-2)}
+function spark(s){var w=90,h=28,a=[],k;for(k=0;k<60;k++)a.push(pa(s,k/59));var mn=Math.min.apply(0,a),r=Math.max.apply(0,a)-mn||1;
+return '<svg viewBox="0 0 '+w+' '+h+'" style="width:'+w+'px;display:inline-block"><polyline points="'+a.map(function(v,i){return (i/59*w).toFixed(1)+","+(h-(v-mn)/r*(h-4)-2).toFixed(1)}).join(" ")+'" fill="none" stroke="var(--acc)" stroke-width="2"/></svg>'}
+function render(){
+var d=tot[G-1]-tot[0];
+document.getElementById("tv").textContent="$"+f(tot[G-1]);
+document.getElementById("tc").innerHTML='<span class="'+cls(d)+'">'+sg(d)+' ('+sg(d/tot[0]*100)+'%) January to December</span>';
+var w=700,h=150,mn=Math.min.apply(0,tot),r=Math.max.apply(0,tot)-mn||1;
+var pts=tot.map(function(v,i){return (10+i/(G-1)*(w-20)).toFixed(1)+","+(h-10-(v-mn)/r*(h-20)).toFixed(1)});
+var ax="";for(var q=0;q<12;q++){var bx=10+q/12*(w-20);ax+=(q?'<line x1="'+bx+'" x2="'+bx+'" y1="4" y2="'+h+'" stroke="var(--line)"/>':'')+'<text x="'+(10+(q+.5)/12*(w-20))+'" y="'+(h+14)+'" text-anchor="middle" font-size="11" fill="var(--mut)">'+MON[q]+'</text>'}
+document.getElementById("pchart").innerHTML='<div id="hv" class="lbl" style="min-height:24px;margin-top:8px">Hover or tap the chart to see the portfolio value at each point.</div><svg id="psvg" viewBox="0 0 '+w+' '+(h+18)+'" style="touch-action:none;cursor:crosshair">'+ax+'<polyline points="'+pts.join(" ")+'" fill="none" stroke="var(--acc)" stroke-width="3"/><line id="hl" x1="0" x2="0" y1="0" y2="'+h+'" stroke="var(--mut)" stroke-dasharray="4" style="display:none"/><circle id="hc" r="5" fill="var(--acc)" style="display:none"/></svg>';
+var sv=document.getElementById("psvg");
+function hov(e){var rc=sv.getBoundingClientRect(),x=(e.clientX-rc.left)/rc.width*w,i=Math.max(0,Math.min(G-1,Math.round((x-10)/(w-20)*(G-1)))),px=10+i/(G-1)*(w-20),py=h-10-(tot[i]-mn)/r*(h-20),gg=tot[i]-tot[0];
+var l=document.getElementById("hl"),c=document.getElementById("hc");l.setAttribute("x1",px);l.setAttribute("x2",px);l.style.display="";c.setAttribute("cx",px);c.setAttribute("cy",py);c.style.display="";
+document.getElementById("tv").textContent="$"+f(tot[i]);document.getElementById("tc").innerHTML='<span class="'+cls(gg)+'">'+sg(gg)+' ('+sg(gg/tot[0]*100)+'%) since January</span>';
+document.getElementById("hv").innerHTML=MON[Math.min(11,Math.floor(i/(G-1)*12))]+' · '+Math.round(i/(G-1)*100)+'% through each song'}
+sv.onpointermove=hov;sv.onpointerdown=hov;
+sv.onpointerleave=function(e){if(e.pointerType!=="mouse")return;document.getElementById("hl").style.display="none";document.getElementById("hc").style.display="none";document.getElementById("hv").textContent="Hover or tap the chart to see the portfolio value at each point.";document.getElementById("tv").textContent="$"+f(tot[G-1]);document.getElementById("tc").innerHTML='<span class="'+cls(d)+'">'+sg(d)+' ('+sg(d/tot[0]*100)+'%) January to December</span>'};
+var vals=S.map(function(s){return s.sh*pa(s,1)});
+document.getElementById("tb").innerHTML=S.map(function(s,k){var c=(pa(s,1)/s.p[0]-1)*100;
+return '<tr class="row" data-k="'+k+'"><td class="tk">'+s.t+'<span class="nm">'+s.n+' · '+s.by+' · '+fm(s.d)+'</span></td><td>'+s.sh+'</td><td>$'+f(pa(s,1))+'</td><td class="'+cls(c)+'">'+sg(c)+'%</td><td>$'+f(vals[k])+'</td><td>'+spark(s)+'</td></tr>'}).join("");
+Array.prototype.forEach.call(document.querySelectorAll("tr.row"),function(r){r.onclick=function(){open_(+r.dataset.k)}})}
+function detail(){var s=S[sel],n=s.p.length,w=700,h=240,M=300,ys=[],k,open=s.p[0];
+for(k=0;k<=M;k++)ys.push(pa(s,k/M));
+var mn=Math.min.apply(0,ys)-6,mx=Math.max.apply(0,ys)+6,r=mx-mn;
+var X=function(v){return 14+v*(w-28)},Y=function(y){return h-14-(y-mn)/r*(h-28)};
+var pr=pa(s,u),gp=(pr/open-1)*100,all=[],part=[];
+for(k=0;k<=M;k++){var pt=X(k/M).toFixed(1)+","+Y(ys[k]).toFixed(1);all.push(pt);if(k/M<=u)part.push(pt)}
+part.push(X(u).toFixed(1)+","+Y(pr).toFixed(1));
+document.getElementById("dt").textContent=s.t;document.getElementById("dn").textContent=s.by;
+document.getElementById("dp").textContent="$"+f(pr);
+document.getElementById("dc").innerHTML='<span class="'+cls(gp)+'">'+sg(gp)+'% since open</span> · <span class="lbl">'+s.sh+' shares = $'+f(s.sh*pr)+'</span>';
+var m="";
+
+s.hi.forEach(function(i){var v=i/(n-1),y=Y(s.p[i]);m+='<polygon points="'+X(v)+','+(y-12)+' '+(X(v)-5)+','+(y-4)+' '+(X(v)+5)+','+(y-4)+'" fill="var(--up)" opacity="'+(v<=u?1:.3)+'"/>'});
+s.lo.forEach(function(i){var v=i/(n-1),y=Y(s.p[i]);m+='<polygon points="'+X(v)+','+(y+12)+' '+(X(v)-5)+','+(y+4)+' '+(X(v)+5)+','+(y+4)+'" fill="var(--dn)" opacity="'+(v<=u?1:.3)+'"/>'});
+var axL="",axT="";for(var q=0;q<12;q++){var bx=14+q/12*(w-28);axL+=q?'<line x1="'+bx+'" x2="'+bx+'" y1="4" y2="226" stroke="var(--line)"/>':'';axT+='<text x="'+(14+(q+.5)/12*(w-28))+'" y="238" text-anchor="middle" font-size="11" fill="var(--mut)">'+MON[q]+'</text>'}
+document.getElementById("chart").innerHTML='<svg viewBox="0 0 '+w+' '+h+'">'+axL+'<polyline points="'+all.join(" ")+'" fill="none" stroke="var(--line)" stroke-width="2"/><polyline points="'+part.join(" ")+'" fill="none" stroke="var(--acc)" stroke-width="3"/>'+m+'<circle cx="'+X(u)+'" cy="'+Y(pr)+'" r="5" fill="var(--acc)"/><text x="'+X(s.top/(n-1))+'" y="'+(Y(s.p[s.top])-18)+'" text-anchor="middle" font-size="11" fill="var(--mut)">climax</text>'+axT+'</svg><div class="leg"><span><i style="background:var(--up)"></i>high point</span><span><i style="background:var(--dn)"></i>low point</span></div>';
+var seen=ys.filter(function(_,k){return k/M<=u}).concat([pr]);
+var x=u*(n-1),i0=Math.min(n-2,Math.floor(x)),cv=s.c[i0]+(s.c[i0+1]-s.c[i0])*(x-i0);
+document.getElementById("st").innerHTML=[["Open","$"+f(open)],["High","$"+f(Math.max.apply(0,seen))],["Low","$"+f(Math.min.apply(0,seen))],["# High points",s.hi.length],["# Low points",s.lo.length]].map(function(z){return '<div class="stat"><span>'+z[0]+'</span>'+z[1]+'</div>'}).join("");
+var dv=8/s.d,sp=pa(s,Math.min(1,u+dv))-pa(s,Math.max(0,u-dv)),ni=Math.round(x),near=Math.abs(x-ni)<0.6,d0=DY[s.dy[ni]],d1=DY[s.dy[Math.min(n-1,ni+2)]],sdL=-1,L,tx;
+for(L=Math.ceil(x);L<=Math.min(n-1,Math.floor(x)+2);L++){if(s.lo.indexOf(L)>=0&&s.c[Math.floor(x)]-s.c[L]>=3)sdL=L}
+var i0d=s.dy[ni],i1d=s.dy[Math.min(n-1,ni+2)],arU=i1d>i0d?d0+" → "+d1:d0,arD=i1d<i0d?d0+" → "+d1:d0;
+if(near&&ni==s.top)tx="this is the highest point in the piece ("+d0+")";
+else if(near&&ni==s.bot)tx="this is the lowest point in the piece ("+d0+")";
+else if(near&&s.hi.indexOf(ni)>=0)tx="this is a high point in the piece ("+d0+")";
+else if(near&&s.lo.indexOf(ni)>=0)tx="this is a low point in the piece ("+d0+")";
+else if(sdL>=0)tx="the music is suddenly dropping to a low point ("+d0+" → "+DY[s.dy[sdL]]+")";
+else if(sp>3)tx="the music is building and pushing toward a high point ("+arU+")";
+else if(sp<-3)tx="the music is softening and moving toward a low point ("+arD+")";
+else tx="the music is holding steady ("+d0+")";
+document.getElementById("why").textContent="At "+fm(u*s.d)+" ("+MON[Math.min(11,Math.floor(u*12))]+"), "+tx+".";
+
+document.getElementById("ml").textContent=MON[Math.min(11,Math.floor(u*12))]+" · "+fm(u*s.d)+" / "+fm(s.d);
+document.getElementById("sl").value=Math.round(u*1000);var dl2=s.dy[i0]+(s.dy[i0+1]-s.dy[i0])*(x-i0);document.getElementById("dyl").textContent=DY[Math.round(dl2)];document.getElementById("dyb").style.width=((dl2+1)/6*100)+"%";
+var la=function(xx){xx=Math.max(0,Math.min(n-1,xx));var j=Math.min(n-2,Math.floor(xx));return s.dy[j]+(s.dy[j+1]-s.dy[j])*(xx-j)},dd=la(x+2)-la(x-2),da0=DY[Math.round(la(x-2))],da1=DY[Math.round(la(x+2))];
+document.getElementById("cresc").textContent="At "+fm(u*s.d)+" ("+MON[Math.min(11,Math.floor(u*12))]+"), "+(dd>=0.9?"the music is building and crescendoing ("+da0+" → "+da1+")":dd<=-0.9?"the music is softening and decrescendoing ("+da0+" → "+da1+")":"the music is holding a steady dynamic ("+DY[Math.round(dl2)]+")")+"."}
+function stop(){if(raf){cancelAnimationFrame(raf);raf=null}if(au)au.pause();document.getElementById("play").textContent="▶ Play"}
+function tick(ts){var s=S[sel];if(!s)return;
+if(au&&!au.paused&&au.duration){u=au.currentTime/au.duration}else{u+=(ts-last)/(s.d*1000)}
+last=ts;if(u>=1){u=1;detail();stop();return}detail();raf=requestAnimationFrame(tick)}
+function open_(k){stop();sel=k;au=null;u=0;document.getElementById("h1").textContent=S[k].n;document.getElementById("sub").classList.add("hide");document.getElementById("how").classList.add("hide");
+document.getElementById("bar").classList.remove("hide");document.getElementById("home").classList.add("hide");document.getElementById("detail").classList.remove("hide");detail();window.scrollTo(0,0)}
+document.getElementById("back").onclick=function(){stop();sel=null;au=null;document.getElementById("h1").textContent="Katahj Copley's 2026 Stock Portfolio Recap";document.getElementById("sub").classList.remove("hide");document.getElementById("how").classList.remove("hide");document.getElementById("detail").classList.add("hide");document.getElementById("bar").classList.add("hide");document.getElementById("home").classList.remove("hide");rtot();render()};
+document.getElementById("vol").oninput=function(){vol=this.value/100;if(au)au.volume=vol};
+document.getElementById("sl").oninput=function(){if(sel===null)return;var s=S[sel];u=this.value/1000;if(au&&s.a&&au.duration)au.currentTime=u*au.duration;detail()};
+document.getElementById("play").onclick=function(){if(sel===null)return;if(raf){stop();return}
+var s=S[sel];if(u>=1)u=0;
+if(s.a){if(!au){au=new Audio(s.a);au.volume=vol}var go=function(){if(au.duration)au.currentTime=u*au.duration;au.play().catch(function(){})};if(au.readyState>0)go();else au.onloadedmetadata=go}
+this.textContent="⏸ Pause";lastI=null;last=performance.now();raf=requestAnimationFrame(tick)};
+
+render();
+</script>
+</body>
+</html>
